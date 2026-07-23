@@ -2,8 +2,10 @@
 
 session_start();
 
+$base_path = str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);
+
 if(!isset($_SESSION['user'])){
-    header("Location: login.php");
+    header("Location: {$base_path}login.php");
     exit();
 }
 

@@ -1,8 +1,7 @@
 <?php
 session_start();
 
-$default_username = "admin";
-$default_password = "password";
+$base_path = str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);
 
 if(isset($_POST['login'])){
 
@@ -12,7 +11,7 @@ if(isset($_POST['login'])){
     if($username == $default_username && $password == $default_password){
 
         $_SESSION['user'] = $username;
-        header("Location: welcome.php");
+        header("Location: {$base_path}welcome.php");
         exit();
 
     } else {
